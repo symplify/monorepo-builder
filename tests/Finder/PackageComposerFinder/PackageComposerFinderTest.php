@@ -20,6 +20,6 @@ final class PackageComposerFinderTest extends AbstractKernelTestCase
 
     public function test(): void
     {
-        $this->assertCount(2, $this->packageComposerFinder->getPackageComposerFiles());
+        $this->assertCount(3, $this->packageComposerFinder->getPackageComposerFiles());
     }
 }

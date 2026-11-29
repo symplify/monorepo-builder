@@ -78,19 +78,12 @@ final class PackageComposerFinder
                 $finder->exclude($this->packageDirectoriesExcludes);
             }
 
-            if (! $this->isPHPUnit()) {
-                $finder->notPath('#tests#');
-            }
+            // skip fixtures in "tests" directories, but keep packages with "tests" in the name
+            $finder->notPath('#(^|/)tests/#');
 
             $this->cachedPackageComposerFiles = $this->finderSanitizer->sanitize($finder);
         }
 
         return $this->cachedPackageComposerFiles;
-    }
-
-    private function isPHPUnit(): bool
-    {
-        // defined by PHPUnit
-        return defined('PHPUNIT_COMPOSER_INSTALL') || defined('__PHPUNIT_PHAR__');
     }
 }
